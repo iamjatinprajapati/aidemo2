@@ -38,17 +38,19 @@ export class DemandbaseTrackingProxy extends ProxyBase {
         return res;
       }
 
+      const site = this.getSite(req, res);
+
       const demandbaseTracking = async () => {
-        const sdk = await initContentSdk({
+        await initContentSdk({
           config: {
             contextId: this.config.contextId,
             edgeUrl: this.config.edgeUrl,
-            siteName: this.getSite(req, res).name,
+            siteName: site.name,
           },
           plugins: [
             analyticsPlugin({
               options: {
-                enableCookie: true,
+                enableCookie: false,
               },
               adapter: analyticsProxyAdapter(req, res),
             }),
